@@ -12,6 +12,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Native dart detection (AI chip where it helps); must be registered before the bridge starts.
         registerPlugin(MhVisionPlugin.class);
+        registerPlugin(MhBillingPlugin.class);   // Google Play Billing for the one-off "remove ads" purchase
+        registerPlugin(MhAdsPlugin.class);       // adverts after a finished game, and the consent form
         super.onCreate(savedInstanceState);
 
         // Keep the screen awake while Madhouse is open (scoring, camera, games in progress).

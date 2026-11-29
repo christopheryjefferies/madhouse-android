@@ -31,3 +31,11 @@ same key, or people have to uninstall and reinstall.
 
 Camera scoring uses the Dart Sense model by Ben Willshaw (CC BY-NC 4.0), so Madhouse stays free.
 
+
+## Adverts and the one-off "Madhouse Pro" purchase (Play Store build)
+- One full-screen advert (Google AdMob) can appear after a **finished game**, at most once every four minutes. No banners and nothing during a game.
+- A one-off purchase, **Madhouse Pro** (in-app product ID `madhouse_pro`, shown at the price set in Play Console), removes the adverts for good. It is restored automatically after a reinstall.
+- Adverts only run in the copy installed **from Google Play**. The website, and a copy installed from the downloadable APK, show none.
+- `MhAdsPlugin.java` shows the advert and Google's consent form (needed in the UK and EU). `MhBillingPlugin.java` does the purchase and acknowledges it, which Google requires within three days.
+- Before release replace the two placeholders: the AdMob **app ID** in `AndroidManifest.xml` (currently Google's test ID) and the **ad unit ID** (`MH_AD_INTER`) in the web app.
+- Test with a licence-tester account on an internal test track first.
