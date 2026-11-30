@@ -100,7 +100,8 @@ public class MhBillingPlugin extends Plugin implements PurchasesUpdatedListener 
                         // price for the button, if the product exists
                         QueryProductDetailsParams q = QueryProductDetailsParams.newBuilder().setProductList(Collections.singletonList(
                             QueryProductDetailsParams.Product.newBuilder().setProductId(productId).setProductType(BillingClient.ProductType.INAPP).build())).build();
-                        client.queryProductDetailsAsync(q, (r2, details) -> {
+                        client.queryProductDetailsAsync(q, (r2, res2) -> {
+                            final List<ProductDetails> details = res2 == null ? null : res2.getProductDetailsList();
                             JSObject o = new JSObject();
                             o.put("owned", owned);
                             o.put("available", true);
@@ -124,7 +125,8 @@ public class MhBillingPlugin extends Plugin implements PurchasesUpdatedListener 
                 if (!ok) { call.reject("Billing unavailable"); return; }
                 QueryProductDetailsParams q = QueryProductDetailsParams.newBuilder().setProductList(Collections.singletonList(
                     QueryProductDetailsParams.Product.newBuilder().setProductId(productId).setProductType(BillingClient.ProductType.INAPP).build())).build();
-                client.queryProductDetailsAsync(q, (r, details) -> {
+                client.queryProductDetailsAsync(q, (r, res) -> {
+                    final List<ProductDetails> details = res == null ? null : res.getProductDetailsList();
                     if (r.getResponseCode() != BillingClient.BillingResponseCode.OK || details == null || details.isEmpty()) {
                         call.reject("Product not found"); return;
                     }
