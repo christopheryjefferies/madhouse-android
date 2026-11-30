@@ -28,7 +28,7 @@
         <!-- AdMob app ID. THIS IS GOOGLE'S TEST ID. Replace it with Madhouse's own app ID from the AdMob console before release. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-7910618089503348~3118415988" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
