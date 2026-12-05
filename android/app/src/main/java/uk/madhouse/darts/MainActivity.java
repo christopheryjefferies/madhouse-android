@@ -16,6 +16,11 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(MhAdsPlugin.class);       // adverts after a finished game, and the consent form
         super.onCreate(savedInstanceState);
 
+        // Ignore the phone's font-size setting so every Madhouse screen fits as designed.
+        if (bridge != null && bridge.getWebView() != null) {
+            bridge.getWebView().getSettings().setTextZoom(100);
+        }
+
         // Keep the screen awake while Madhouse is open (scoring, camera, games in progress).
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
